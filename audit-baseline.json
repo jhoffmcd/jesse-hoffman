@@ -1,0 +1,299 @@
+{
+  "reason": "Existing advisories in Sapper 0.29, Svelte 3, and Tailwind CSS 1. Remove these entries as the legacy framework and styling migration resolves them. New IDs, paths, modules, or severity changes fail verification.",
+  "findings": [
+    {
+      "id": 1089729,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>postcss"
+    },
+    {
+      "id": 1089729,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>purgecss>postcss"
+    },
+    {
+      "id": 1093539,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>postcss"
+    },
+    {
+      "id": 1093539,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>purgecss>postcss"
+    },
+    {
+      "id": 1093539,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-functions>postcss"
+    },
+    {
+      "id": 1098725,
+      "module": "svelte",
+      "severity": "moderate",
+      "path": "svelte"
+    },
+    {
+      "id": 1105440,
+      "module": "html-minifier",
+      "severity": "high",
+      "path": "sapper>html-minifier"
+    },
+    {
+      "id": 1109574,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>postcss"
+    },
+    {
+      "id": 1109574,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>purgecss>postcss"
+    },
+    {
+      "id": 1109574,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>autoprefixer>postcss"
+    },
+    {
+      "id": 1109574,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss"
+    },
+    {
+      "id": 1109574,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-functions>postcss"
+    },
+    {
+      "id": 1109574,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-js>postcss"
+    },
+    {
+      "id": 1109574,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-nested>postcss"
+    },
+    {
+      "id": 1113416,
+      "module": "svelte",
+      "severity": "moderate",
+      "path": "svelte"
+    },
+    {
+      "id": 1113418,
+      "module": "svelte",
+      "severity": "moderate",
+      "path": "svelte"
+    },
+    {
+      "id": 1113419,
+      "module": "svelte",
+      "severity": "moderate",
+      "path": "svelte"
+    },
+    {
+      "id": 1114402,
+      "module": "svelte",
+      "severity": "moderate",
+      "path": "svelte"
+    },
+    {
+      "id": 1117015,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>postcss"
+    },
+    {
+      "id": 1117015,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>purgecss>postcss"
+    },
+    {
+      "id": 1117015,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>autoprefixer>postcss"
+    },
+    {
+      "id": 1117015,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss"
+    },
+    {
+      "id": 1117015,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-functions>postcss"
+    },
+    {
+      "id": 1117015,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-js>postcss"
+    },
+    {
+      "id": 1117015,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-nested>postcss"
+    },
+    {
+      "id": 1120446,
+      "module": "svelte",
+      "severity": "moderate",
+      "path": "svelte"
+    },
+    {
+      "id": 1120449,
+      "module": "svelte",
+      "severity": "moderate",
+      "path": "svelte"
+    },
+    {
+      "id": 1124252,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>postcss"
+    },
+    {
+      "id": 1124252,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>purgecss>postcss"
+    },
+    {
+      "id": 1124252,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>autoprefixer>postcss"
+    },
+    {
+      "id": 1124252,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>postcss"
+    },
+    {
+      "id": 1124252,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>postcss-functions>postcss"
+    },
+    {
+      "id": 1124252,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>postcss-js>postcss"
+    },
+    {
+      "id": 1124252,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>postcss-nested>postcss"
+    },
+    {
+      "id": 1130709,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>postcss"
+    },
+    {
+      "id": 1130709,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>purgecss>postcss"
+    },
+    {
+      "id": 1130709,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>autoprefixer>postcss"
+    },
+    {
+      "id": 1130709,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss"
+    },
+    {
+      "id": 1130709,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-functions>postcss"
+    },
+    {
+      "id": 1130709,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-js>postcss"
+    },
+    {
+      "id": 1130709,
+      "module": "postcss",
+      "severity": "moderate",
+      "path": "tailwindcss>postcss-nested>postcss"
+    },
+    {
+      "id": 1139510,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>postcss"
+    },
+    {
+      "id": 1139510,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>@fullhuman/postcss-purgecss>purgecss>postcss"
+    },
+    {
+      "id": 1139510,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>autoprefixer>postcss"
+    },
+    {
+      "id": 1139510,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>postcss"
+    },
+    {
+      "id": 1139510,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>postcss-functions>postcss"
+    },
+    {
+      "id": 1139510,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>postcss-js>postcss"
+    },
+    {
+      "id": 1139510,
+      "module": "postcss",
+      "severity": "high",
+      "path": "tailwindcss>postcss-nested>postcss"
+    },
+    {
+      "id": 1251017,
+      "module": "html-minifier",
+      "severity": "high",
+      "path": "sapper>html-minifier"
+    }
+  ]
+}
