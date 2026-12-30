@@ -3,10 +3,9 @@ import replace from '@rollup/plugin-replace';
 import commonjs from '@rollup/plugin-commonjs';
 import svelte from 'rollup-plugin-svelte';
 import getPreprocessor from 'svelte-preprocess';
-import { terser } from 'rollup-plugin-terser';
+import terser from '@rollup/plugin-terser';
 import config from 'sapper/config/rollup.js';
 import pkg from './package.json';
-// import alias from "@rollup/plugin-alias";
 
 const mode = process.env.NODE_ENV;
 const dev = mode === 'development';
@@ -26,6 +25,7 @@ export default {
     output: config.client.output(),
     plugins: [
       replace({
+        preventAssignment: true,
         'process.browser': true,
         'process.env.NODE_ENV': JSON.stringify(mode),
       }),
@@ -57,12 +57,10 @@ export default {
     output: config.server.output(),
     plugins: [
       replace({
+        preventAssignment: true,
         'process.browser': false,
         'process.env.NODE_ENV': JSON.stringify(mode),
       }),
-      // alias({
-      //   entries: [{ find: "~", replacement: "./src" }],
-      // }),
       svelte({
         compilerOptions: {
           generate: 'ssr',
@@ -90,6 +88,7 @@ export default {
     plugins: [
       resolve(),
       replace({
+        preventAssignment: true,
         'process.browser': true,
         'process.env.NODE_ENV': JSON.stringify(mode),
       }),
