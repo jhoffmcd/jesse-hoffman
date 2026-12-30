@@ -1,3 +1,4 @@
-__sapper__
-cypress
 node_modules
+build
+cypress
+.verification

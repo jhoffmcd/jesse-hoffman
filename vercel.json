@@ -1,9 +1,5 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "package.json",
-      "use": "vercel-sapper"
-    }
-  ]
+  "framework": "sveltekit",
+  "buildCommand": "yarn build",
+  "installCommand": "yarn install --frozen-lockfile --ignore-scripts"
 }

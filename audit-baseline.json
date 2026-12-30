@@ -1,5 +1,5 @@
 {
-  "reason": "Existing advisories in Sapper 0.29, Svelte 3, and Tailwind CSS 1. Remove these entries as the legacy framework and styling migration resolves them. New IDs, paths, modules, or severity changes fail verification.",
+  "reason": "Remaining pre-existing Tailwind CSS 1 / PostCSS 7 advisories. Sapper and Svelte 3 have been removed. New IDs, paths, modules, or severity changes fail verification.",
   "findings": [
     {
       "id": 1089729,
@@ -32,18 +32,6 @@
       "path": "tailwindcss>postcss-functions>postcss"
     },
     {
-      "id": 1098725,
-      "module": "svelte",
-      "severity": "moderate",
-      "path": "svelte"
-    },
-    {
-      "id": 1105440,
-      "module": "html-minifier",
-      "severity": "high",
-      "path": "sapper>html-minifier"
-    },
-    {
       "id": 1109574,
       "module": "postcss",
       "severity": "moderate",
@@ -86,30 +74,6 @@
       "path": "tailwindcss>postcss-nested>postcss"
     },
     {
-      "id": 1113416,
-      "module": "svelte",
-      "severity": "moderate",
-      "path": "svelte"
-    },
-    {
-      "id": 1113418,
-      "module": "svelte",
-      "severity": "moderate",
-      "path": "svelte"
-    },
-    {
-      "id": 1113419,
-      "module": "svelte",
-      "severity": "moderate",
-      "path": "svelte"
-    },
-    {
-      "id": 1114402,
-      "module": "svelte",
-      "severity": "moderate",
-      "path": "svelte"
-    },
-    {
       "id": 1117015,
       "module": "postcss",
       "severity": "moderate",
@@ -150,18 +114,6 @@
       "module": "postcss",
       "severity": "moderate",
       "path": "tailwindcss>postcss-nested>postcss"
-    },
-    {
-      "id": 1120446,
-      "module": "svelte",
-      "severity": "moderate",
-      "path": "svelte"
-    },
-    {
-      "id": 1120449,
-      "module": "svelte",
-      "severity": "moderate",
-      "path": "svelte"
     },
     {
       "id": 1124252,
@@ -288,76 +240,6 @@
       "module": "postcss",
       "severity": "high",
       "path": "tailwindcss>postcss-nested>postcss"
-    },
-    {
-      "id": 1251017,
-      "module": "html-minifier",
-      "severity": "high",
-      "path": "sapper>html-minifier"
-    },
-    {
-      "id": 1255114,
-      "module": "html-minifier",
-      "severity": "moderate",
-      "path": "sapper>html-minifier",
-      "url": "https://github.com/advisories/GHSA-rhj3-8v7v-9x9v",
-      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
-    },
-    {
-      "id": 1255117,
-      "module": "html-minifier",
-      "severity": "high",
-      "path": "sapper>html-minifier",
-      "url": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
-      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
-    },
-    {
-      "id": 1255119,
-      "module": "html-minifier",
-      "severity": "moderate",
-      "path": "sapper>html-minifier",
-      "url": "https://github.com/advisories/GHSA-64vc-xmc6-68xc",
-      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
-    },
-    {
-      "id": 1255122,
-      "module": "html-minifier",
-      "severity": "moderate",
-      "path": "sapper>html-minifier",
-      "url": "https://github.com/advisories/GHSA-w94h-pxwq-2r67",
-      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
-    },
-    {
-      "id": 1255144,
-      "module": "html-minifier",
-      "severity": "moderate",
-      "path": "sapper>html-minifier",
-      "url": "https://github.com/advisories/GHSA-8qm5-hj8f-2jcg",
-      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
-    },
-    {
-      "id": 1255147,
-      "module": "html-minifier",
-      "severity": "high",
-      "path": "sapper>html-minifier",
-      "url": "https://github.com/advisories/GHSA-fqqw-8w82-9whr",
-      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
-    },
-    {
-      "id": 1255150,
-      "module": "html-minifier",
-      "severity": "moderate",
-      "path": "sapper>html-minifier",
-      "url": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
-      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
-    },
-    {
-      "id": 1255161,
-      "module": "html-minifier",
-      "severity": "moderate",
-      "path": "sapper>html-minifier",
-      "url": "https://github.com/advisories/GHSA-xwg2-h89f-j6f4",
-      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
     }
   ],
   "reviewedBaseRevision": "08a598a4c341dcda10506a93e29312354587ddfb"

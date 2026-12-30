@@ -6,3 +6,10 @@ yarn-error.log
 /cypress/screenshots/
 /__sapper__/
 .env
+
+/.svelte-kit/
+/.vercel/
+/build/
+/.verification/
+/test-results/
+/playwright-report/

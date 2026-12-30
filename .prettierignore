@@ -1,0 +1,8 @@
+node_modules
+.svelte-kit
+.vercel
+build
+.verification
+test-results
+playwright-report
+yarn.lock

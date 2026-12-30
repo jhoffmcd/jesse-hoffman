@@ -67,19 +67,22 @@ nock('https://cdn.contentful.com')
     const type = query.get('content_type');
     observed.push(type);
     const items =
-      type === 'page'
-        ? [
-            entry('page', {
-              pageHeading: 'Fixture heading',
-              body: richText,
-              gallery: [asset],
-            }),
-          ]
-        : type === 'list'
-        ? [entry('list', { listItems: [] })]
-        : type === 'project'
-        ? [project]
-        : [];
+      query.get('fields.slug') === 'missing' ||
+      query.get('sys.id') === 'missing'
+        ? []
+        : type === 'page'
+          ? [
+              entry('page', {
+                pageHeading: 'Fixture heading',
+                body: richText,
+                gallery: [asset],
+              }),
+            ]
+          : type === 'list'
+            ? [entry('list', { listItems: [] })]
+            : type === 'project'
+              ? [project]
+              : [];
     return [
       200,
       {
@@ -92,19 +95,36 @@ nock('https://cdn.contentful.com')
       { 'Content-Type': 'application/json' },
     ];
   });
-const app = require(path.join(sourceRoot, '__sapper__/build/server/server.js'));
+let server;
 let preview = false;
 (async () => {
-  if (!app.server.listening)
-    await new Promise((resolve) => app.server.once('listening', resolve));
-  process.env.PORT = String(app.server.address().port);
-  const base = `http://127.0.0.1:${app.server.address().port}`;
+  if (
+    require('node:fs').existsSync(path.join(sourceRoot, 'build/handler.js'))
+  ) {
+    const { handler } = await import(
+      require('node:url').pathToFileURL(
+        path.join(sourceRoot, 'build/handler.js')
+      ).href
+    );
+    server = require('node:http').createServer(handler);
+    await new Promise((resolve) =>
+      server.listen(Number(process.env.PORT), '127.0.0.1', resolve)
+    );
+  } else {
+    server = require(
+      path.join(sourceRoot, '__sapper__/build/server/server.js')
+    ).server;
+  }
+  if (!server.listening)
+    await new Promise((resolve) => server.once('listening', resolve));
+  process.env.PORT = String(server.address().port);
+  const base = `http://127.0.0.1:${server.address().port}`;
   if (process.argv.includes('--serve')) {
     preview = true;
     console.log(`Fixture preview: ${base}`);
     for (const signal of ['SIGINT', 'SIGTERM'])
       process.once(signal, () => {
-        app.server.close(() => process.exit(0));
+        server.close(() => process.exit(0));
       });
     return;
   }
@@ -113,6 +133,7 @@ let preview = false;
     ['/projects', 200, /Fixture project/],
     ['/projects/fixture-project', 200, /<b>bold<\/b>/],
     ['/blog', 200, /Writing still in progress/],
+    ['/projects/missing', 404, /Not found/i],
     ['/does-not-exist', 404, /Not found/i],
   ]) {
     const response = await fetch(base + route);
@@ -144,6 +165,27 @@ let preview = false;
       );
     }
   }
+  for (const [route, status] of [
+    ['/api/cms/projects', 200],
+    ['/api/cms/projects/fixture-project', 200],
+    ['/api/cms/pages/about', 200],
+    ['/api/cms/list/fixture', 200],
+    ['/api/cms/unknown', 404],
+    ['/api/cms/projects/missing', 404],
+  ]) {
+    const response = await fetch(base + route);
+    assert.equal(response.status, status, route);
+    const content = await response.text();
+    assert.ok(!content.includes('fixture-token'), 'Credential remains private');
+    if (status === 200) {
+      const body = JSON.parse(content);
+      assert.ok(
+        route === '/api/cms/projects' ? Array.isArray(body.items) : body.fields,
+        route
+      );
+    }
+    console.log(`PASS ${route} (${status})`);
+  }
   assert.ok(
     ['page', 'list', 'project'].every((t) => observed.includes(t)),
     'Real SDK requested all CMS content types'
@@ -160,6 +202,6 @@ let preview = false;
     if (!preview) {
       nock.cleanAll();
       nock.enableNetConnect();
-      app.server.close();
+      server.close();
     }
   });

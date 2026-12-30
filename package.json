@@ -4,54 +4,60 @@
   "version": "0.0.1",
   "license": "MIT",
   "scripts": {
-    "dev": "sapper dev",
-    "dev:debug": "ndb npm run dev",
-    "build": "sapper build",
-    "export": "sapper export",
-    "start": "node __sapper__/build",
-    "cy:run": "cypress run",
-    "cy:open": "cypress open",
-    "test": "node --test verify-audit.test.cjs && node verify.cjs",
-    "fix": "npx eslint --fix \"{,!(node_modules|__sapper__|cypress)/**/}*.{js,svelte}\"",
-    "format": "npx prettier --write \"{,!(node_modules|__sapper__|cypress)/**/}*.{js,svelte}\"",
-    "verify": "yarn build && yarn test && yarn audit:check",
+    "dev": "vite dev",
+    "build": "vite build",
+    "build:test": "VERIFY_ADAPTER=node vite build",
+    "preview": "vite preview",
+    "start": "node build",
+    "test": "node --test verify-audit.test.cjs verification/*.test.mjs && node verify.cjs",
+    "verify": "yarn check:types && yarn build && yarn build:test && yarn test && yarn audit:check",
     "audit:check": "node verify-audit.cjs",
-    "preview:fixture": "yarn build && node verify.cjs --serve"
+    "preview:fixture": "yarn build:test && node verify.cjs --serve",
+    "format": "prettier --write .",
+    "check:types": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json && tsc --noEmit --project ./src/service-worker/tsconfig.json",
+    "visual:prepare": "node verification/prepare-baseline.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@contentful/rich-text-from-markdown": "^15.18.10",
     "@contentful/rich-text-html-renderer": "^16.6.10",
     "@contentful/rich-text-types": "^16.8.5",
-    "compression": "^1.8.2",
-    "contentful": "^9.3.7",
-    "dotenv": "^16.6.1",
-    "polka": "1.0.0-next.28",
-    "sirv": "^2.0.4"
+    "contentful": "^9.3.7"
   },
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^5.0.0",
-    "@rollup/plugin-commonjs": "24.1.0",
-    "@rollup/plugin-node-resolve": "^15.3.1",
-    "@rollup/plugin-replace": "^5.0.7",
-    "@rollup/plugin-terser": "^1.1.0",
-    "eslint": "^8.57.1",
-    "eslint-plugin-svelte3": "^4.0.0",
+    "@sveltejs/adapter-node": "^6.0.8",
+    "@sveltejs/adapter-vercel": "^7.0.5",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "fast-check": "^5.0.1",
     "nock": "^14.0.17",
     "postcss": "^8.5.35",
     "postcss-import": "^15.1.0",
     "postcss-load-config": "^4.0.2",
-    "prettier": "^2.8.8",
-    "prettier-plugin-svelte": "^2.10.1",
-    "rollup": "^2.80.0",
-    "rollup-plugin-svelte": "^7.2.3",
-    "sapper": "^0.29.3",
-    "svelte": "^3.59.2",
-    "svelte-preprocess": "^5.1.4",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.64.0",
+    "svelte-check": "^4.8.2",
     "tailwindcss": "^1.9.6",
-    "tailwindcss-plugins": "^0.3.0"
+    "tailwindcss-plugins": "^0.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "@types/node": "^24.19.5",
+    "@playwright/test": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "pixelmatch": "^7.2.0",
+    "parse5": "^8.1.1"
   },
   "packageManager": "yarn@1.22.22",
   "engines": {
-    "node": ">=20.12.1"
+    "node": ">=22.17.0"
+  },
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "resolutions": {
+    "**/tar": "^8.2.3"
   }
 }
