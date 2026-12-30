@@ -1,11 +1,11 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
 
 /* Typography */
 
 html {
-  font-family: "Roboto", sans-serif;
+  font-family: 'Roboto', sans-serif;
 }
 
 h1,
@@ -14,7 +14,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Permanent Marker", cursive;
+  font-family: 'Permanent Marker', cursive;
 }
 
 h1 {
@@ -69,26 +69,26 @@ h3 {
 }
 
 .font-permanent-marker {
-  font-family: "Permanent Marker", cursive;
+  font-family: 'Permanent Marker', cursive;
 }
 
 /* Aspect Ratio */
 
-[style*="--aspect-ratio"] {
+[style*='--aspect-ratio'] {
   position: relative;
 }
 
-[style*="--aspect-ratio"] > img {
+[style*='--aspect-ratio'] > img {
   height: auto;
 }
 
-[style*="--aspect-ratio"]::before {
-  content: "";
+[style*='--aspect-ratio']::before {
+  content: '';
   display: block;
   padding-bottom: calc(100% / (var(--aspect-ratio)));
 }
 
-[style*="--aspect-ratio"] > :first-child {
+[style*='--aspect-ratio'] > :first-child {
   position: absolute;
   top: 0;
   left: 0;

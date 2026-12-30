@@ -1,0 +1,5 @@
+{
+  "extends": "$app/tsconfig/service-worker",
+  "compilerOptions": { "allowJs": true, "checkJs": true },
+  "include": ["./**/*.js"]
+}
