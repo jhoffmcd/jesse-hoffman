@@ -294,6 +294,71 @@
       "module": "html-minifier",
       "severity": "high",
       "path": "sapper>html-minifier"
+    },
+    {
+      "id": 1255114,
+      "module": "html-minifier",
+      "severity": "moderate",
+      "path": "sapper>html-minifier",
+      "url": "https://github.com/advisories/GHSA-rhj3-8v7v-9x9v",
+      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
+    },
+    {
+      "id": 1255117,
+      "module": "html-minifier",
+      "severity": "high",
+      "path": "sapper>html-minifier",
+      "url": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
+      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
+    },
+    {
+      "id": 1255119,
+      "module": "html-minifier",
+      "severity": "moderate",
+      "path": "sapper>html-minifier",
+      "url": "https://github.com/advisories/GHSA-64vc-xmc6-68xc",
+      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
+    },
+    {
+      "id": 1255122,
+      "module": "html-minifier",
+      "severity": "moderate",
+      "path": "sapper>html-minifier",
+      "url": "https://github.com/advisories/GHSA-w94h-pxwq-2r67",
+      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
+    },
+    {
+      "id": 1255144,
+      "module": "html-minifier",
+      "severity": "moderate",
+      "path": "sapper>html-minifier",
+      "url": "https://github.com/advisories/GHSA-8qm5-hj8f-2jcg",
+      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
+    },
+    {
+      "id": 1255147,
+      "module": "html-minifier",
+      "severity": "high",
+      "path": "sapper>html-minifier",
+      "url": "https://github.com/advisories/GHSA-fqqw-8w82-9whr",
+      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
+    },
+    {
+      "id": 1255150,
+      "module": "html-minifier",
+      "severity": "moderate",
+      "path": "sapper>html-minifier",
+      "url": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
+      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
+    },
+    {
+      "id": 1255161,
+      "module": "html-minifier",
+      "severity": "moderate",
+      "path": "sapper>html-minifier",
+      "url": "https://github.com/advisories/GHSA-xwg2-h89f-j6f4",
+      "reason": "Confirmed on unchanged main 08a598a4c341dcda10506a93e29312354587ddfb at html-minifier 4.0.0. Sapper requires its synchronous API; fixed 5.x releases are asynchronous. Remove during the Sapper/SvelteKit migration. This entry records inherited risk, not a fix."
     }
-  ]
+  ],
+  "reviewedBaseRevision": "08a598a4c341dcda10506a93e29312354587ddfb"
 }

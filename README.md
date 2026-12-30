@@ -31,6 +31,10 @@ credentials or outbound network calls. Run `yarn build` first.
 `yarn audit:check` fails on new advisories, dependency paths, or severity changes.
 `audit-baseline.json` records only the existing legacy-stack findings; it is not a
 clean-security result. Remove resolved entries during the framework migration.
+The HTML minifier entries include the original `main` revision and review rationale:
+they affect the unchanged `sapper > html-minifier@4.0.0` dependency too. The fixed
+5.x minifier is asynchronous, so a cross-major override would break Sapper's
+synchronous build/export API. Recording these risks does not resolve them.
 `yarn verify` runs build, smoke tests, and the audit check together. CI runs these
 checks on Node.js 22 and 24 for pull requests and pushes to `main`.
 
