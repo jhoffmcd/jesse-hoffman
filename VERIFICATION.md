@@ -21,7 +21,7 @@ yarn test:browser
 ## Properties and behavior
 
 - CMS queries accept only pages, list, projects, and posts; assets have their separate API. List identifiers use `sys.id`; other identifiers use `fields.slug`.
-- Project sorting preserves all entries, never mutates its input, is idempotent, keeps equal ranks stable, and places missing/nonfinite ranks last. A pure comparator replaces the original boolean comparator.
+- CMS project collections preserve upstream order, including missing or duplicate sort ranks. Generated SDK-level tests protect the current presentation from accidental reordering during migration.
 - Rich-text URLs cannot inject attributes or executable URL schemes. A real HTML parser checks the output of 2,000 generated inputs. External links keep safe new-tab attributes.
 - Service-worker caching accepts only same-origin HTTP(S) GET requests without byte ranges. Worker upgrade removes old site caches, preserves unrelated caches, and keeps visited pages available offline.
 - Server smoke tests exercise the real Contentful SDK with network-isolated fixtures, existing pages and API envelopes, Markdown/rich text, missing-content 404s, compiled CSS, and production assets.

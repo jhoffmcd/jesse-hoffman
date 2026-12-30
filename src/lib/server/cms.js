@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import contentful from 'contentful';
 const { createClient } = contentful;
 import { richTextFromMarkdown } from '@contentful/rich-text-from-markdown';
-import { entryQuery, sortedProjects } from '../cms-contract.js';
+import { entryQuery } from '../cms-contract.js';
 
 export async function readCms(kind, id) {
   const query = entryQuery(kind, id);
@@ -27,10 +27,7 @@ export async function readCms(kind, id) {
     error(502, 'Content is temporarily unavailable');
   }
   response = JSON.parse(JSON.stringify(response));
-  if (!id)
-    return kind === 'projects'
-      ? { ...response, items: sortedProjects(response.items) }
-      : response;
+  if (!id) return response;
   const entry = response.items[0];
   if (!entry) error(404, 'Not found');
   if (kind === 'projects') {

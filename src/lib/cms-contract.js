@@ -15,15 +15,3 @@ export function entryQuery(kind, id) {
     ...(id ? { [kind === 'list' ? 'sys.id' : 'fields.slug']: id } : {}),
   };
 }
-
-export function sortedProjects(items) {
-  const order = (entry) =>
-    Number.isFinite(entry.fields?.sortOrder)
-      ? entry.fields.sortOrder
-      : Infinity;
-  return [...items].sort((a, b) => {
-    const left = order(a),
-      right = order(b);
-    return left === right ? 0 : left < right ? -1 : 1;
-  });
-}
